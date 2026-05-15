@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>青蓝养老 · 智慧养老服务平台</title>
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 0 0 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 手机容器 */
+        .phone-container {
+            max-width: 450px;
+            width: 100%;
+            background-color: #f5f7fb;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 顶部状态栏 + 标题 */
+        .status-bar {
+            background: white;
+            padding: 12px 16px 8px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c7da0, #3b9e7e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f2f6;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .location i {
+            font-size: 12px;
+            color: #3b9e7e;
+        }
+
+        .notice-bar {
+            background: #fff9e6;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #b9732b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* 轮播图模拟 */
+        .swiper-sim {
+            background: linear-gradient(120deg, #b8e1d4, #c4e0fa);
+            margin: 12px 16px;
+            border-radius: 24px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5e6e;
+            font-weight: bold;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .swiper-sim span {
+            background: rgba(0,0,0,0.3);
+            padding: 6px 15px;
+            border-radius: 30px;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* 金刚区 网格 */
+        .grid-section {
+            background: white;
+            margin: 12px 16px;
+            border-radius: 28px;
+            padding: 18px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-left: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title i {
+            color: #3b9e7e;
+            font-size: 20px;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 12px;
+            text-align: center;
+        }
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .grid-icon {
+            width: 52px;
+            height: 52px;
+            background: #eef7f2;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #2c7da0;
+            transition: 0.2s;
+        }
+        .grid-item span {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* 横向滚动推荐区 */
+        .hot-row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 6px 2px 12px 2px;
+            scrollbar-width: thin;
+        }
+        .hot-card {
+            background: #fef7e8;
+            flex: 0 0 140px;
+            border-radius: 20px;
+            padding: 12px;
+            border: 1px solid #ffe0b5;
+        }
+
+        /* 机构查询卡片 */
+        .org-card {
+            background: white;
+            border-radius: 20px;
+            margin: 12px 16px;
+            padding: 16px;
+        }
+        .org-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+
+        /* 双栏入口 */
+        .double-card {
+            display: flex;
+            gap: 12px;
+            margin: 16px;
+        }
+        .card-entry {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* 个人中心快捷模块 */
+        .profile-preview {
+            background: white;
+            border-radius: 28px;
+            margin: 12px 16px;
+            padding: 16px;
+        }
+        .order-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 16px 0;
+        }
+        .points-area {
+            background: #eef2fa;
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .btn-sm {
+            background: #3b9e7e;
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px 32px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        i, button {
+            cursor: pointer;
+        }
+        .fake-link {
+            cursor: pointer;
+            color: #2c7da0;
+        }
+        hr {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+    <!-- 顶部区 -->
+    <div class="status-bar">
+        <div class="title-row">
+            <div class="app-title">青蓝养老</div>
+            <div class="location" id="locationBtn">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>广州市·天河区</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+        <div class="notice-bar">
+            <i class="fas fa-bullhorn" style="color:#e67e22;"></i>
+            <span>公告：五一暖心服务周，积分翻倍兑好礼！</span>
+            <i class="fas fa-times-circle" style="margin-left: auto; opacity:0.6;"></i>
+        </div>
+    </div>
+
+    <!-- 模拟轮播图 -->
+    <div class="swiper-sim">
+        <span>🧓 长者助浴补贴专场 · 立减30元</span>
+    </div>
+
+    <!-- ========= 1. 金刚区（全部服务入口） ========= -->
+    <div class="grid-section">
+        <div class="section-title"><i class="fas fa-grid-2"></i> 享老服务</div>
+        <div class="service-grid">
+            <div class="grid-item" onclick="alert('居家护工服务，含康复训练')"><div class="grid-icon"><i class="fas fa-hand-holding-heart"></i></div><span>居家护工</span></div>
+            <div class="grid-item" onclick="alert('住院陪护服务')"><div class="grid-icon"><i class="fas fa-hospital-user"></i></div><span>住院陪护</span></div>
+            <div class="grid-item" onclick="alert('助医服务 · 陪诊就医')"><div class="grid-icon"><i class="fas fa-stethoscope"></i></div><span>助医服务</span></div>
+            <div class="grid-item" onclick="alert('助浴服务 · 安全洗浴')"><div class="grid-icon"><i class="fas fa-hot-tub"></i></div><span>助浴服务</span></div>
+            <div class="grid-item" onclick="alert('助餐服务 · 无糖餐/生鲜')"><div class="grid-icon"><i class="fas fa-utensils"></i></div><span>助餐服务</span></div>
+            <div class="grid-item" onclick="alert('器材租售 | 护理床/轮椅')"><div class="grid-icon"><i class="fas fa-wheelchair"></i></div><span>器材租售</span></div>
+            <div class="grid-item" onclick="alert('保洁服务 · 深度日常保洁')"><div class="grid-icon"><i class="fas fa-broom"></i></div><span>保洁服务</span></div>
+            <div class="grid-item" onclick="alert('消防安全/水电检查')"><div class="grid-icon"><i class="fas fa-shield-alt"></i></div><span>安全检查</span></div>
+            <div class="grid-item" onclick="alert('慢病监测 · 数据趋势')"><div class="grid-icon"><i class="fas fa-chart-line"></i></div><span>慢病监测</span></div>
+            <div class="grid-item" onclick="alert('适老改造 · 居家无障碍')"><div class="grid-icon"><i class="fas fa-home"></i></div><span>适老改造</span></div>
+            <div class="grid-item" onclick="alert('户外活动/心理/理发')"><div class="grid-icon"><i class="fas fa-smile"></i></div><span>暖心服务</span></div>
+            <div class="grid-item" onclick="alert('智能养老（即将开放）')"><div class="grid-icon"><i class="fas fa-microchip"></i></div><span>智能养老</span></div>
+        </div>
+    </div>
+
+    <!-- 并列展示 + 热门区 -->
+    <div class="grid-section" style="padding: 12px 16px;">
+        <div class="section-title"><i class="fas fa-fire"></i> 热门推荐</div>
+        <div class="hot-row">
+            <div class="hot-card" onclick="alert('3小时深度保洁 · 全屋除尘')"><i class="fas fa-spa"></i> 3h深度保洁<br><span style="font-size:12px;">¥189起</span></div>
+            <div class="hot-card" onclick="alert('淋浴助浴【半失能】专业助浴')"><i class="fas fa-bath"></i> 淋浴助浴·半失能<br><span style="font-size:12px;">¥158/次</span></div>
+            <div class="hot-card" onclick="alert('心理疏导 · 线上专业咨询')"><i class="fas fa-brain"></i> 心理疏导【线上】<br><span style="font-size:12px;">¥99/50min</span></div>
+            <div class="hot-card" onclick="alert('陪诊就医 · 4h全程陪护')"><i class="fas fa-procedures"></i> 陪诊就医【4h】<br><span style="font-size:12px;">¥198</span></div>
+        </div>
+    </div>
+
+    <!-- 本地养老机构查询模块 -->
+    <div class="org-card">
+        <div class="section-title" style="margin-bottom: 8px;"><i class="fas fa-building"></i> 本地养老机构查询</div>
+        <div class="org-item"><div><b>福寿康养老中心</b><br>天河区林和东路 · ⭐⭐⭐⭐</div><div class="tag" onclick="alert('详情：执照，环境展示')">详情</div></div>
+        <div class="org-item"><div><b>青蓝智慧颐养院</b><br>越秀区东风中路 · ⭐⭐⭐⭐⭐</div><div class="tag" onclick="alert('详情：星级养老机构，床位信息')">详情</div></div>
+        <div class="org-item"><div><b>慈孝居家服务驿站</b><br>海珠区江南大道 · ⭐⭐⭐⭐</div><div class="tag" onclick="alert('详情：服务评价，资质证书')">详情</div></div>
+        <div style="margin-top: 12px; text-align: center;"><i class="fas fa-database"></i> 数据导出 / 更多机构 <span class="fake-link" onclick="alert('入驻机构完整列表可导出，支持后台管理')">>> 查看全部</span></div>
+    </div>
+
+    <!-- 机构入驻 + 服务人员入驻双入口 (核心) -->
+    <div class="double-card">
+        <div class="card-entry" onclick="alert('机构入驻表单：填写区域、营业执照、服务类别等')">
+            <i class="fas fa-store" style="font-size: 28px; color:#2c7da0;"></i>
+            <h4 style="margin: 8px 0;">机构入驻</h4>
+            <p style="font-size:12px; color:#666;">养老院/家政/医疗</p>
+            <button class="btn-sm">立即入驻</button>
+        </div>
+        <div class="card-entry" onclick="alert('服务人员入驻：护工/陪护等，上传资质保险')">
+            <i class="fas fa-user-nurse" style="font-size: 28px; color:#3b9e7e;"></i>
+            <h4 style="margin: 8px 0;">服务人员入驻</h4>
+            <p style="font-size:12px; color:#666;">成为服务者 月入过万</p>
+            <button class="btn-sm">提交资料</button>
+        </div>
+    </div>
+
+    <!-- ========= 需求发布 (第三标签) 模拟 ========= -->
+    <div class="org-card" style="background: #fff6eb;">
+        <div class="section-title"><i class="fas fa-edit"></i> 需求发布 · 快速响应</div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <div style="flex:1">
+                <select style="width:100%; padding:8px; border-radius: 40px; border:1px solid #ddd;" onchange="alert('服务类别切换:'+this.value)">
+                    <option>居家护工</option><option>住院陪护</option><option>助浴/助医</option><option>适老改造</option>
+                </select>
+                <textarea placeholder="详细描述您的需求（陪护时长、特殊照护…）" rows="2" style="width:100%; margin-top: 8px; border-radius: 20px; padding: 8px; border:1px solid #eee;"></textarea>
+                <div style="margin:8px 0; display:flex; gap:8px;"><i class="fas fa-image"></i> 上传照片/视频 <i class="fas fa-map-marker-alt"></i> 获取定位</div>
+                <button class="btn-sm" style="background:#e67e22;" onclick="alert('需求已提交后台，管理员将联系报价')">确认发布需求 →</button>
+            </div>
+        </div>
+        <div class="tag" style="margin-top: 12px; background: white;">💡 市场参考价: 居家护工约180-260元/天，平台审核保障</div>
+    </div>
+
+    <!-- 购物车合并优惠提示 + 积分商城入口 -->
+    <div class="double-card" style="margin-top: 0;">
+        <div class="card-entry" style="background:#eef7f2;" onclick="alert('购物车合并优惠：指定产品组合9折，跨店同享')">
+            <i class="fas fa-shopping-cart" style="font-size: 26px;"></i>
+            <div><strong>合并购买优惠</strong><br><span style="font-size:11px;">多产品打包9折</span></div>
+        </div>
+        <div class="card-entry" style="background:#f9f3e0;" onclick="alert('积分商城：上门助浴/健康礼品 积分+现金兑换')">
+            <i class="fas fa-coins" style="font-size: 26px; color:#f1b24a;"></i>
+            <div><strong>积分商城</strong><br><span style="font-size:11px;">兑换助浴/护理品</span></div>
+        </div>
+    </div>
+
+    <!-- 个人中心概要模块 (订单/积分/推荐/会员) -->
+    <div class="profile-preview">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div><i class="fas fa-user-circle" style="font-size: 50px; color:#9aaebf;"></i></div>
+            <div><strong>安安奶奶</strong><div>会员等级: 普通会员 <span class="fake-link" onclick="alert('开通会员月卡10元，9.8折优惠')">升级会员 <i class="fas fa-crown"></i></span></div></div>
+            <div style="margin-left: auto;"><span class="tag" onclick="alert('积分余额: 2680分，每100分=1元抵扣')"><i class="fas fa-star"></i> 2680积分</span></div>
+        </div>
+        <!-- 订单快捷区 -->
+        <div class="order-stats">
+            <div onclick="alert('待付款订单')"><span style="font-weight:600;">0</span><br>待付款</div>
+            <div onclick="alert('派单中')"><span style="font-weight:600;">1</span><br>派单中</div>
+            <div onclick="alert('已派单服务中')"><span style="font-weight:600;">2</span><br>已派单</div>
+            <div onclick="alert('待评价')"><span style="font-weight:600;">3</span><br>待评价</div>
+            <div onclick="alert('退款/售后')"><span style="font-weight:600;">0</span><br>退款</div>
+        </div>
+        <!-- 积分+提现 余额行 -->
+        <div class="points-area">
+            <div><i class="fas fa-wallet"></i> 余额: ¥68.50 <span style="margin-left: 8px;" class="fake-link" onclick="alert('提现扣除6%平台服务费')">提现</span></div>
+            <div><i class="fas fa-gift"></i> 推荐积分: <span onclick="alert('推荐好友注册得20积分/人，可查看下级列表')" class="fake-link">邀请赚积分 <i class="fas fa-share-alt"></i></span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+            <div class="tag" onclick="alert('推荐列表：您推荐了3位好友，累积积分60')"><i class="fas fa-users"></i> 我的推荐</div>
+            <div class="tag" onclick="alert('地址管理：新增服务地址，默认地址影响派单区域')"><i class="fas fa-map-pin"></i> 地址管理</div>
+            <div class="tag" onclick="alert('服务收藏夹')"><i class="fas fa-heart"></i> 服务收藏</div>
+            <div class="tag" onclick="alert('优惠券中心 | 输入兑换码')"><i class="fas fa-ticket"></i> 领券中心</div>
+            <div class="tag" onclick="alert('商城订单(积分商品物流状态)')"><i class="fas fa-box"></i> 积分商城订单</div>
+            <div class="tag" onclick="alert('客服电话 400-882-6699')"><i class="fas fa-headset"></i> 在线客服</div>
+        </div>
+    </div>
+
+    <!-- 常用工具+额外入口 会员/慢病监测列表/后台快捷 -->
+    <div class="grid-section" style="background: white;">
+        <div class="section-title"><i class="fas fa-toolbox"></i> 常用工具 & 特色数据</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
+            <div class="tag" onclick="alert('会员中心月卡/季卡购买界面')"><i class="fas fa-id-card"></i> 开通会员</div>
+            <div class="tag" onclick="alert('慢病监测列表：血压/血糖折线图(后台可导出)')"><i class="fas fa-heartbeat"></i> 慢病监测数据</div>
+            <div class="tag" onclick="alert('入驻地图可视化，显示空白区域可重点发展')"><i class="fas fa-map-marked-alt"></i> 入驻热力地图</div>
+            <div class="tag" onclick="alert('后台管理端（用户/订单/服务商列表导出）')"><i class="fas fa-chalkboard-user"></i> 后台管理</div>
+        </div>
+        <div style="background:#f8f9fc; border-radius: 20px; padding: 12px;">
+            <span><i class="fas fa-chart-simple"></i> 平台公告栏: </span>
+            <marquee scrollamount="3" width="70%" style="display: inline-block;">【重要】五一期间慢病监测上门服务照常，积分商城上新轮椅兑换</marquee>
+            <span class="fake-link" onclick="alert('查看历史公告：入驻补贴政策，会员折扣调整')">历史公告</span>
+        </div>
+    </div>
+
+    <!-- 后台管理/服务商/订单管理概要（针对管理者/服务商） -->
+    <div class="org-card" style="background: #eef2f9;">
+        <div class="section-title"><i class="fas fa-user-cog"></i> 服务商/后台管理快捷</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <div class="tag" onclick="alert('服务商品管理：定价/区域价格/上下架')"><i class="fas fa-tags"></i> 商品管理</div>
+            <div class="tag" onclick="alert('服务人员列表：审核/资质查看')"><i class="fas fa-users-viewfinder"></i> 服务人员列表</div>
+            <div class="tag" onclick="alert('机构服务商列表/子账号设置')"><i class="fas fa-building-user"></i> 服务商列表</div>
+            <div class="tag" onclick="alert('订单列表（原价/折扣/状态导出）')"><i class="fas fa-list-ul"></i> 订单总览</div>
+        </div>
+        <div style="margin-top: 12px; font-size:13px;"><i class="fas fa-shield-alt"></i> 保证金协议 · 平台统一折扣9.8折(会员) | 区域合伙人定价体系支持</div>
+    </div>
+
+    <!-- 合并购买优惠说明 + 购物车逻辑模拟 -->
+    <div style="margin: 8px 16px; background: #fff2dd; border-radius: 20px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <div><i class="fas fa-cart-plus"></i> <strong>购物车合并优惠</strong><br><span style="font-size: 12px;">指定服务组合购享9折，跨店同享</span></div>
+        <button class="btn-sm" style="background:#e67e22;" onclick="alert('前往购物车，目前有2个待结算服务，满足合并折扣条件')">查看购物车 🛒</button>
+    </div>
+
+    <!-- 虚拟底部tab 模仿小程序 -->
+    <div style="display: flex; justify-content: space-around; background: white; margin: 16px 12px 0px 12px; border-radius: 40px; padding: 8px 12px; box-shadow: 0 -2px 10px rgba(0,0,0,0.02);">
+        <div style="text-align: center; color:#2c7da0;"><i class="fas fa-home"></i><div style="font-size:12px;">首页</div></div>
+        <div style="text-align: center;" onclick="alert('服务分类页：展示全部分类+模糊搜索')"><i class="fas fa-th-large"></i><div style="font-size:12px;">服务分类</div></div>
+        <div style="text-align: center;" onclick="alert('需求发布专区，填写需求快速报价')"><i class="fas fa-pen-ruler"></i><div style="font-size:12px;">需求发布</div></div>
+        <div style="text-align: center;" onclick="alert('个人中心：订单/积分/入驻/客服')"><i class="fas fa-user"></i><div style="font-size:12px;">我的</div></div>
+    </div>
+    <footer>
+        青蓝养老 · 让每位长者安心<br>
+        <span class="fake-link" onclick="alert('区县合伙人/服务区域定价：天河/越秀等价格独立设置')">区域服务价格独立</span> · 
+        <span class="fake-link" onclick="alert('客服热线 400-882-1234')">客服热线</span> · 
+        <span class="fake-link" onclick="alert('机构入驻审核后台+保证金协议')">入驻协议</span>
+    </footer>
+</div>
+
+<script>
+    // 简单的城市定位模拟点击
+    document.getElementById('locationBtn')?.addEventListener('click', function() {
+        alert('可手动切换服务区域（天河区、越秀区、海珠区等），不同区域价格独立展示');
+    });
+    // 所有按钮模拟控制台友好提示
+    const allClickable = document.querySelectorAll('.grid-item, .hot-card, .org-item .tag, .card-entry, .btn-sm, .tag, .fake-link');
+    allClickable.forEach(el => {
+        if(!el.hasAttribute('onclick')) {
+            el.addEventListener('click', (e) => {
+                if(!el.closest('.org-item') && !el.closest('.card-entry') && !el.classList.contains('fake-link')) 
+                    console.log("功能入口跳转:", el.innerText);
+            });
+        }
+    });
+    // 全局更详细的占位反馈
+    console.log('青蓝养老小程序功能入口已加载，覆盖金刚区/机构入驻+服务人员入驻/需求发布/积分会员/购物车优惠/后台管理');
+</script>
+</body>
+</html>

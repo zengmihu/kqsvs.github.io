@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>青蓝养老小程序 · 全功能原型演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 手机容器 */
+        .phone {
+            width: 375px;
+            height: 700px;
+            background-color: #fff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.25);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 主内容滚动区 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 16px;
+            scroll-behavior: smooth;
+        }
+
+        /* 底部tab栏 */
+        .tab-bar {
+            display: flex;
+            background: #ffffff;
+            border-top: 0.5px solid #e9ecef;
+            padding: 8px 16px 12px;
+            justify-content: space-between;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+        }
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+            color: #8e9aaf;
+            transition: 0.2s;
+        }
+        .tab-item.active {
+            color: #2c7da0;
+            font-weight: 500;
+        }
+        .tab-icon {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* 公用卡片样式 */
+        .card {
+            background: white;
+            margin: 12px 16px;
+            border-radius: 20px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+            text-align: center;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .icon-badge {
+            background: #eef6fc;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            border-radius: 24px;
+            display: inline-block;
+            margin-bottom: 6px;
+            font-size: 24px;
+        }
+        .service-name {
+            font-size: 11px;
+            color: #2d3e50;
+        }
+
+        /* 并列展示/热门卡片 */
+        .hot-card, .equal-card {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 12px;
+        }
+        .price {
+            color: #e67e22;
+            font-weight: 700;
+        }
+        .notice-scroll {
+            background: #fef7e0;
+            padding: 10px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow-x: auto;
+        }
+        button, .clickable {
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        button:active, .clickable:active {
+            opacity: 0.7;
+        }
+        .btn-primary {
+            background: #2c7da0;
+            color: white;
+            padding: 10px;
+            border-radius: 40px;
+            font-size: 14px;
+            text-align: center;
+            border: none;
+            width: 100%;
+        }
+        /* 表单样式 */
+        .form-row {
+            margin-bottom: 12px;
+        }
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 13px;
+            background: #fff;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .status-tag {
+            background: #f0f2f5;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        /* 模态框模拟 */
+        .modal-mask {
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+        }
+        .modal-container {
+            width: 320px;
+            background: white;
+            border-radius: 28px;
+            max-height: 80%;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        /* 购物车浮标 */
+        .cart-float {
+            position: fixed;
+            bottom: 80px;
+            right: 12px;
+            background: #2c7da0;
+            width: 48px;
+            height: 48px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 200;
+            cursor: pointer;
+        }
+        .hidden-page {
+            display: none;
+        }
+        .demo-toast {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 12px;
+            padding: 8px 16px;
+            border-radius: 24px;
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <!-- 顶部公共栏: 城市定位 & 购物车入口(右上角) -->
+    <div style="padding: 12px 16px 0; display: flex; justify-content: space-between; align-items: center;">
+        <div class="clickable" id="citySelector" style="background:#eef2f6; padding: 6px 12px; border-radius: 30px; font-size:13px;">
+            📍 广州市·天河区 ▼
+        </div>
+        <div class="clickable" id="cartIconHeader" style="font-size: 24px;">🛒<span style="font-size: 10px; background: #e74c3c; border-radius: 20px; padding:0 5px; margin-left: -5px;">0</span></div>
+    </div>
+
+    <!-- 页面容器：首页/服务/需求/我的 -->
+    <div class="main-content" id="mainContent">
+        <!-- 首页模块 -->
+        <div id="pageHome">
+            <!-- 轮播图模拟 -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="background: #cbdde6; height: 140px; display: flex; align-items: center; justify-content: space-around; color: #2c7da0;">📱 轮播图 | 后台可配置图片/链接</div>
+            </div>
+            <!-- 金刚区服务入口（涵盖所有细项）-->
+            <div class="card">
+                <div class="section-title">✨ 热门服务</div>
+                <div class="grid-4">
+                    <div class="clickable" data-service="居家护工(含康复训练)"><div class="icon-badge">🏠</div><div class="service-name">居家护工</div></div>
+                    <div class="clickable" data-service="住院陪护"><div class="icon-badge">🏥</div><div class="service-name">住院陪护</div></div>
+                    <div class="clickable" data-service="助医服务"><div class="icon-badge">🩺</div><div class="service-name">助医服务</div></div>
+                    <div class="clickable" data-service="助浴服务"><div class="icon-badge">🛁</div><div class="service-name">助浴服务</div></div>
+                    <div class="clickable" data-service="助餐服务(无糖餐食/生鲜配送/换送水)"><div class="icon-badge">🍱</div><div class="service-name">助餐服务</div></div>
+                    <div class="clickable" data-service="护理床租赁"><div class="icon-badge">🛏️</div><div class="service-name">护理床租赁</div></div>
+                    <div class="clickable" data-service="电动轮椅租赁"><div class="icon-badge">♿</div><div class="service-name">轮椅租赁</div></div>
+                    <div class="clickable" data-service="保洁服务"><div class="icon-badge">🧹</div><div class="service-name">保洁服务</div></div>
+                    <div class="clickable" data-service="安全检查(消防/水电)"><div class="icon-badge">🔍</div><div class="service-name">安全检查</div></div>
+                    <div class="clickable" data-service="智能养老预留"><div class="icon-badge">🤖</div><div class="service-name">智能养老</div></div>
+                    <div class="clickable" data-service="慢病监测"><div class="icon-badge">❤️</div><div class="service-name">慢病监测</div></div>
+                    <div class="clickable" data-service="适老改造"><div class="icon-badge">🔧</div><div class="service-name">适老改造</div></div>
+                    <div class="clickable" data-service="暖心服务(户外/心理/理发/修甲)"><div class="icon-badge">🌟</div><div class="service-name">暖心服务</div></div>
+                    <div class="clickable" data-service="器材租售全品类"><div class="icon-badge">⚙️</div><div class="service-name">器材租售</div></div>
+                </div>
+            </div>
+            <!-- 并列展示区 + 热门服务区 -->
+            <div class="card">
+                <div class="section-title">📌 精选推荐</div>
+                <div class="grid-2">
+                    <div class="equal-card clickable" data-service="3小时深度保洁">🧼 3小时深度保洁<br><span class="price">¥159起</span></div>
+                    <div class="equal-card clickable" data-service="3小时日常保洁">🧺 3小时日常保洁<br><span class="price">¥99起</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="section-title">🔥 热门服务</div>
+                <div class="grid-2">
+                    <div class="hot-card clickable" data-service="淋浴助浴（半失能）">🚿 淋浴助浴 · 半失能专属<br><span class="price">¥188/次</span></div>
+                    <div class="hot-card clickable" data-service="心理疏导（线上）">🧠 心理疏导 线上咨询<br><span class="price">¥99/30min</span></div>
+                    <div class="hot-card clickable" data-service="陪诊就医（4h）">👩‍⚕️ 陪诊就医 4小时<br><span class="price">¥268</span></div>
+                </div>
+            </div>
+            <!-- 本地养老机构查询 -->
+            <div class="card">
+                <div class="section-title">🏘️ 本地养老机构查询 <span style="font-size:12px;">查看更多&gt;</span></div>
+                <div class="clickable" id="showOrgDetail">
+                    <div style="padding: 8px 0;"><b>🌿 青悠颐养中心</b> ⭐⭐⭐⭐<br>📞 020-8888xxxx | 天河区元岗路</div>
+                </div>
+                <div style="font-size:12px; color:#6c86a3;">资质证书·环境展示·机构视频等（点击查看详情）</div>
+            </div>
+            <!-- 通知公告区: 滚动+历史列表 -->
+            <div class="card">
+                <div class="section-title">📢 通知公告</div>
+                <div class="notice-scroll">🔔 春节服务调整通知 · 积分商城上新 · 适老化改造补贴申请公告</div>
+                <div class="flex-between" style="margin-top:10px;">
+                    <span class="clickable" id="showHistoryNotice">📋 历史公告列表</span>
+                    <span class="clickable" id="showNoticePopup" style="color:#2c7da0;">重要公告弹窗</span>
+                </div>
+            </div>
+            <!-- 额外智能/慢病提醒 -->
+            <div class="card" style="background: #eaf7f0;"><span>📈 慢病监测 · 智能手环数据预留 &nbsp;|&nbsp; 适老改造免费评估</span></div>
+        </div>
+
+        <!-- 服务模块 -->
+        <div id="pageService" class="hidden-page">
+            <div class="card">
+                <div class="section-title">🔍 搜索服务</div>
+                <input type="text" placeholder="输入服务名称 (模糊搜索)" id="searchServiceInput" style="width:100%;">
+            </div>
+            <div class="card">
+                <div class="section-title">📋 全部服务菜单</div>
+                <div class="grid-4">
+                    <div class="clickable" data-serv="居家护工">居家护工</div><div class="clickable" data-serv="住院陪护">住院陪护</div>
+                    <div class="clickable" data-serv="助医服务">助医服务</div><div class="clickable" data-serv="助浴服务">助浴服务</div>
+                    <div class="clickable" data-serv="慢病监测">慢病监测</div><div class="clickable" data-serv="心理健康">心理健康</div>
+                    <div class="clickable" data-serv="设备租赁">设备租赁</div><div class="clickable" data-serv="保洁服务">保洁服务</div>
+                    <div class="clickable" data-serv="其他动态分类">更多分类+</div>
+                </div>
+            </div>
+            <div class="card" id="serviceDemoCard">
+                <div class="section-title">⭐ 推荐服务 · 居家护工特惠</div>
+                <div class="clickable" id="openServiceDetail">【点击查看服务详情页】<br>👤 专业居家护工 | 康复训练 | 会员折扣 积分兑换价 ¥180/天</div>
+            </div>
+        </div>
+
+        <!-- 需求发布模块 -->
+        <div id="pagePublish" class="hidden-page">
+            <div class="card">
+                <div class="section-title">📝 发布需求 · 后台审核接单</div>
+                <div class="form-row"><label class="form-label">服务分类</label><select><option>机构服务</option><option>安全服务</option><option>陪护服务</option><option>上门服务</option></select></div>
+                <div class="form-row"><label class="form-label">服务名称/内容</label><input placeholder="例: 居家护理+康复训练" value="长者上门助浴"></div>
+                <div class="form-row"><label class="form-label">相关资料(照片/视频)</label><input placeholder="点击上传图片/视频" value="demo.jpg"></div>
+                <div class="form-row"><label class="form-label">付款方式</label><select><option>一口价</option><option>上门估价</option></select></div>
+                <div class="form-row"><label class="form-label">价格 ¥</label><input placeholder="一口价金额" value="280"><span style="font-size:12px;"> 市场参考价¥350</span></div>
+                <div class="form-row"><label class="form-label">服务位置(微信定位+详细地址)</label><input placeholder="点击获取定位" value="广州市天河区元岗路10号"></div>
+                <div class="form-row"><label class="form-label">联系人/联系方式</label><input placeholder="姓名+手机号" value="张爷爷 138****0000"></div>
+                <div class="form-row"><label class="form-label">支付方式</label><div><label><input type="radio" name="payWay"> 微信支付</label> <label><input type="radio" name="payWay"> 余额支付</label></div></div>
+                <button class="btn-primary" id="doPublishReq">确认发布（后台接单）</button>
+            </div>
+        </div>
+
+        <!-- 个人中心模块 -->
+        <div id="pageProfile" class="hidden-page">
+            <div class="card flex-between"><div>👤 青蓝用户 <br>⭐ 会员等级: 银龄卡</div><div class="clickable">🖼️ 更换头像/昵称</div></div>
+            <div class="card"><div class="section-title">📦 订单中心</div><div class="order-status"><span class="status-tag clickable">全部订单(可单号查)</span><span class="status-tag clickable">待付款</span><span class="status-tag clickable">派单中</span><span class="status-tag clickable">已派单</span><span class="status-tag clickable">未评价</span><span class="status-tag clickable">已评价</span><span class="status-tag clickable">退款中/已退款</span></div></div>
+            <div class="card"><div class="flex-between"><span>💰 余额: 328.50元</span><span class="clickable" id="withdrawBtn">提现(扣6%服务费) &gt;</span></div></div>
+            <div class="card"><div class="flex-between"><span>🎁 我的积分余额: 2450 分</span><span class="clickable" id="enterIntegralMall">积分商城兑换 &gt;</span></div><div style="font-size:12px;">积分+现金兑换商品，门店自提</div></div>
+            <div class="card"><div class="section-title">🛠️ 常用工具</div>
+                <div class="grid-2">
+                    <div class="clickable" id="recommendPoints">📢 推荐得积分 (每人注册得20积分)</div>
+                    <div class="clickable" id="promotionEarn">💰 推广赚钱(实名认证+提现)</div>
+                    <div class="clickable" id="couponCenterBtn">🎟️ 领券中心/兑换码兑换</div>
+                    <div class="clickable" id="addressManager">📍 地址管理(增删改查/默认)</div>
+                    <div class="clickable" id="favService">❤️ 服务收藏(我的收藏列表)</div>
+                    <div class="clickable" id="customerServiceBtn">📞 客户服务/在线客服</div>
+                </div>
+            </div>
+            <div class="card"><div class="section-title">🏢 入驻入口</div>
+                <div class="grid-2">
+                    <div class="clickable btn-primary" id="staffApply" style="background:#3a7ca5;">服务人员入驻</div>
+                    <div class="clickable btn-primary" id="orgApply" style="background:#5a6e6f;">机构入驻(含保证金)</div>
+                </div>
+                <div class="clickable" id="mapCheck" style="margin-top:10px;">🗺️ 入驻地图 – 查看各地入驻情况</div>
+            </div>
+        </div>
+    </div>
+    <!-- 底部tab栏 -->
+    <div class="tab-bar">
+        <div class="tab-item active" data-tab="home"><span class="tab-icon">🏠</span><span>首页</span></div>
+        <div class="tab-item" data-tab="service"><span class="tab-icon">📋</span><span>服务</span></div>
+        <div class="tab-item" data-tab="publish"><span class="tab-icon">✏️</span><span>需求发布</span></div>
+        <div class="tab-item" data-tab="profile"><span class="tab-icon">👤</span><span>我的</span></div>
+    </div>
+    <!-- 购物车浮层(全功能展示) -->
+    <div class="cart-float" id="cartFloatBtn">🛒</div>
+</div>
+
+<!-- 全局 modal 容器 -->
+<div id="globalModal" class="modal-mask"><div class="modal-container" id="modalContent"></div></div>
+
+<script>
+    // 模拟弹窗与交互，涵盖所有功能入口的演示反馈
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'demo-toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 1500);
+    }
+    function showModal(title, contentHtml) {
+        const modal = document.getElementById('globalModal');
+        const container = document.getElementById('modalContent');
+        container.innerHTML = `<h4 style="margin-bottom:12px;">${title}</h4>${contentHtml}<button class="btn-primary" style="margin-top:16px;" id="closeModalBtn">关闭</button>`;
+        modal.style.visibility = 'visible';
+        document.getElementById('closeModalBtn').onclick = () => { modal.style.visibility = 'hidden'; };
+    }
+    // 服务详情大模态：包含完整预约流程/价格/积分/收藏/分享/客服等
+    function showServiceDetail() {
+        const detailHtml = `
+            <div><b>专业居家护工（含康复训练）</b> ⭐4.9 · 已售1240单</div>
+            <div style="margin:8px 0;"><span class="price">¥288/天</span> <span style="text-decoration:line-through; font-size:12px;">¥398</span> 会员折扣: 9.5折 | 积分兑换价: 2000分+¥188</div>
+            <div>📄 副标题: 持证护工+康复指导 | 积分双倍活动</div>
+            <div>📋 服务详情: 包含基础护理、康复训练、膳食协助... 注意事项: 提前预约</div>
+            <hr>
+            <div class="flex-between"><div>❤️ 收藏 &nbsp;📤 分享 &nbsp;📞 联系客服 &nbsp;📱 拨打电话</div><div class="clickable">生成海报</div></div>
+            <div>📦 预约服务: <select><option>1次</option><option>2次</option></select> &nbsp; 地址: <span class="clickable" id="selectAddress">天河区元岗路幸福养老院(默认)</span> ➕新增地址</div>
+            <div>👤 联系人: 张** 138****0000 (微信同步) &nbsp; 设为默认✓</div>
+            <div>⏰ 到达时间: <select><option>尽快</option><option>09:00-12:00</option><option>14:00-18:00</option></select> &nbsp; 🎟️ 优惠券: 满减券可用 &gt;领券中心</div>
+            <div>📝 服务备注: <input placeholder="特殊需求" style="width:100%;"> &nbsp; 📸 上传照片</div>
+            <button class="btn-primary" id="mockSubmitOrder">提交订单 → 微信支付</button>
+        `;
+        showModal("服务详情 + 预约下单", detailHtml);
+        setTimeout(() => {
+            const submitBtn = document.getElementById('mockSubmitOrder');
+            if(submitBtn) submitBtn.onclick = () => { showToast("演示: 订单已提交，跳转微信支付"); document.getElementById('globalModal').style.visibility = 'hidden'; };
+            const addr = document.getElementById('selectAddress');
+            if(addr) addr.onclick = () => showToast("地址列表、新增地址、同城校验演示");
+        }, 100);
+    }
+    // 购物车演示（多选合并优惠）
+    function showCartModal() {
+        const cartHtml = `<div><b>购物车商品</b> (支持多选优惠)</div>
+        <div><label><input type="checkbox" checked> 电动轮椅租赁  ¥80/天</label></div>
+        <div><label><input type="checkbox" checked> 护理床租赁  ¥120/天</label></div>
+        <div><label><input type="checkbox"> 3小时深度保洁 ¥159</label></div>
+        <div>🎁 合并购买优惠: 指定产品(租赁类) 9折 (后台设置折扣) </div>
+        <div>总计: ¥200 → 折后 ¥180</div>
+        <button class="btn-primary" id="cartCheckout">结算 → 跳转订单确认</button>`;
+        showModal("购物车(多选合并优惠)", cartHtml);
+        document.getElementById('cartCheckout')?.addEventListener('click',()=>{ showToast("订单确认页演示"); document.getElementById('globalModal').style.visibility='hidden';});
+    }
+    // 积分商城
+    function showIntegralMall() {
+        showModal("积分商城", "<div>🔸 血压计 剩余5件 1200分+¥29 <br>🔸 助浴椅 剩余3件 2500分+¥49 <br>🔸 兑换下单:门店自提，填写姓名电话 <button class='btn-primary' style='margin-top:8px;'>立即兑换</button></div><div>商城订单管理: 全部/代发货/已发货/退款中/已退款</div>");
+    }
+    // 地址管理，服务收藏
+    function showAddrManager() { showModal("地址管理", "<div>📍 默认: 天河区元岗路10号</div><div>➕ 新增地址 | 编辑删除 | 设为默认 | 同城区域验证</div>");}
+    function showFavList() { showModal("我的收藏", "<div>❤️ 居家护工服务 · 适老改造方案 · 陪诊就医4h</div>");}
+    // 推荐得积分&推广赚钱详情
+    function showRecommend() { showModal("推荐得积分", "被推荐人ID: 10086, 头像列表 | 每人注册成功得20积分");}
+    function showPromotion() { showModal("推广赚钱", "填写真实姓名/身份证/手机/微信支付宝账号，上传身份证照片，提交申请");}
+    // 入驻人员&机构申请大模态
+    function showStaffEntry() { showModal("服务人员入驻", "<div>真实姓名、身份证、手机号(微信获取)、紧急联系人、自我介绍、照片上传、选择服务类别(居家护工/住院陪护)、服务位置区县、资质证书、意外伤害保险单，同意协议提交审核</div>");}
+    function showOrgEntry() { showModal("机构入驻", "<div>入驻区域省市县、详细地址、坐标定位、服务类别(器材租赁/养老机构/家政)、机构名称、联系人、联系电话、营业执照、资质证明、机构简介，同意协议(含保证金)提交审核</div>");}
+    // 机构详情演示
+    function showOrgDetail() { showModal("机构详情", "🏥 青悠颐养中心<br>营业执照、资质证书、环境展示(图片轮播)、简介视频等<br>地址:天河区 电话:020-8888");}
+    function showNoticeHistory() { showModal("历史公告", "2025-01 春节期间服务费用调整公告<br>2024-12 积分商城上线通知<br>2024-11 适老化改造补贴申请指引");}
+    function noticePopup() { showModal("重要公告弹窗", "关于青蓝养老小程序系统升级，部分服务受影响，敬请谅解。");}
+    // 客服
+    function showCustomer() { showToast("一键拨打客服: 400-882-1120 | 在线客服微信通道");}
+    // 城市定位切换模拟
+    function switchCity() { showModal("切换服务区域", "当前:天河区<br>可手动切换: 越秀区、海珠区、荔湾区等(演示)");}
+    // 提现演示
+    function withdrawAction() { showModal("余额提现", "可提现金额: 308.79元(扣除6%服务费后)，输入提现金额，微信到账");}
+    // 领券中心
+    function showCouponCenter() { showModal("领券中心", "满200减30券 | 新客专享 | 兑换码: QL666 可兑换");}
+    
+    // 事件绑定 + 全局点击监听（覆盖所有clickable）
+    function bindEvents() {
+        // tab切换
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const pageId = tab.getAttribute('data-tab');
+                document.getElementById('pageHome').classList.add('hidden-page');
+                document.getElementById('pageService').classList.add('hidden-page');
+                document.getElementById('pagePublish').classList.add('hidden-page');
+                document.getElementById('pageProfile').classList.add('hidden-page');
+                if(pageId === 'home') document.getElementById('pageHome').classList.remove('hidden-page');
+                if(pageId === 'service') document.getElementById('pageService').classList.remove('hidden-page');
+                if(pageId === 'publish') document.getElementById('pagePublish').classList.remove('hidden-page');
+                if(pageId === 'profile') document.getElementById('pageProfile').classList.remove('hidden-page');
+            });
+        });
+        // 服务详情入口
+        const openDetail = document.getElementById('openServiceDetail');
+        if(openDetail) openDetail.addEventListener('click', showServiceDetail);
+        // 金刚区动态弹窗展示对应服务
+        document.querySelectorAll('[data-service]').forEach(el => {
+            el.addEventListener('click', (e) => { showToast(`✨ 演示: ${el.getAttribute('data-service')} 服务入口`); });
+        });
+        document.querySelectorAll('[data-serv]').forEach(el => {
+            el.addEventListener('click', () => { showToast(`服务分类: ${el.innerText}`); });
+        });
+        document.getElementById('showOrgDetail')?.addEventListener('click', showOrgDetail);
+        document.getElementById('showHistoryNotice')?.addEventListener('click', showNoticeHistory);
+        document.getElementById('showNoticePopup')?.addEventListener('click', noticePopup);
+        document.getElementById('withdrawBtn')?.addEventListener('click', withdrawAction);
+        document.getElementById('enterIntegralMall')?.addEventListener('click', showIntegralMall);
+        document.getElementById('recommendPoints')?.addEventListener('click', showRecommend);
+        document.getElementById('promotionEarn')?.addEventListener('click', showPromotion);
+        document.getElementById('couponCenterBtn')?.addEventListener('click', showCouponCenter);
+        document.getElementById('addressManager')?.addEventListener('click', showAddrManager);
+        document.getElementById('favService')?.addEventListener('click', showFavList);
+        document.getElementById('customerServiceBtn')?.addEventListener('click', showCustomer);
+        document.getElementById('staffApply')?.addEventListener('click', showStaffEntry);
+        document.getElementById('orgApply')?.addEventListener('click', showOrgEntry);
+        document.getElementById('mapCheck')?.addEventListener('click', () => { showModal("入驻地图", "展示各地区养老机构/服务人员入驻热力图(演示)"); });
+        document.getElementById('citySelector')?.addEventListener('click', switchCity);
+        document.getElementById('cartFloatBtn')?.addEventListener('click', showCartModal);
+        document.getElementById('cartIconHeader')?.addEventListener('click', showCartModal);
+        document.getElementById('doPublishReq')?.addEventListener('click', () => { showToast("需求已发布，后台人员将审核并决定是否接单"); });
+        // 其他订单状态演示
+        document.querySelectorAll('.status-tag').forEach(t => t.addEventListener('click',()=>showToast("订单列表筛选演示")));
+        document.querySelectorAll('.clickable').forEach(el => {
+            if(!el.hasAttribute('data-listener')) { el.setAttribute('data-listener','true'); }
+        });
+    }
+    bindEvents();
+    // 初次模拟弹窗公告（重要通知弹窗展示一次）
+    setTimeout(() => { noticePopup(); }, 800);
+</script>
+</body>
+</html>
